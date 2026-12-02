@@ -46,7 +46,13 @@ jobs:
       - name: Checkout device tree
         uses: actions/checkout@v4
         with:
-          path: ~/twrp/device/vivo/2026
+          path: device_tree
+
+      - name: Place device tree into TWRP source
+        run: |
+          mkdir -p ~/twrp/device/vivo
+          rm -rf ~/twrp/device/vivo/2026
+          cp -a "$GITHUB_WORKSPACE/device_tree" ~/twrp/device/vivo/2026
 
       - name: Verify prebuilt kernel exists
         run: |
