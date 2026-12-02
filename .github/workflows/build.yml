@@ -2,6 +2,9 @@ name: Build TWRP for vivo Y20s (2026 / PD2036F_EX)
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
